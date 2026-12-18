@@ -1,8 +1,10 @@
 // Offline support: cache the app shell, serve it when there is no network.
-const CACHE = 'meal-planner-v1';
+const CACHE = 'meal-planner-v2';
 const SHELL = [
   './', './index.html', './css/app.css', './manifest.webmanifest',
-  './js/app.js', './js/db.js', './js/nutrition.js', './js/planner.js', './js/importer.js', './js/samples.js',
+  './js/app.js', './js/db.js', './js/nutrition.js', './js/planner.js', './js/importer.js', './js/mealdb.js',
+  './js/library/index.js', './js/library/build.js', './js/library/meals-a.js', './js/library/meals-b.js',
+  './js/library/sides.js', './js/library/dressings.js',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
 ];
 

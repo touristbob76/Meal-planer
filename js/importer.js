@@ -91,14 +91,42 @@ export function parseHTML(html, url) {
   return null;
 }
 
-/** Try to fetch a page directly. Many sites block this from a browser app (CORS); caller falls back to paste. */
-export async function importFromURL(url) {
-  const res = await fetch(url, { mode: 'cors', credentials: 'omit' });
-  if (!res.ok) throw new Error('The site answered ' + res.status);
-  const html = await res.text();
+/** Guess whether a draft is a whole meal, a side (and which kind) or a dressing. */
+export function guessType(d) {
+  const n = (d.name || '').toLowerCase();
+  if (/dressing|vinaigrette|\branch\b|tahini sauce|tzatziki/.test(n)) return { type: 'dressing' };
+  if (/\bsalad\b|\bslaw\b/.test(n) && !/chicken|salmon|tuna|shrimp|steak|beef|turkey|tofu|egg/.test(n)) return { type: 'side', sideKind: 'salad' };
+  if (/\b(rice|potato(es)?|fries|wedges|mash|quinoa|couscous|polenta|bread|pilaf|noodles)\b/.test(n) && !/chicken|beef|pork|shrimp|salmon|turkey|fried rice|bowl/.test(n)) return { type: 'side', sideKind: 'starch' };
+  const protein = /chicken|beef|pork|shrimp|salmon|turkey|tofu|steak|lamb|fish|cod|sausage|egg|tuna|lentil|chickpea|bean chili/;
+  const notSide = /soup|stew|curry|pasta|bowl|casserole|lasagn|pie|bake\b|tacos?|burrito|sandwich|wrap/;
+  if (/broccoli|carrots?|green beans|asparagus|vegetables|veggies|brussels|cauliflower|zucchini|spinach|kale|peas|bok choy|cabbage|mushrooms|eggplant|squash|beets|corn\b/.test(n)
+    && !protein.test(n) && !notSide.test(n)) return { type: 'side', sideKind: 'veg' };
+  return { type: 'meal' };
+}
+
+async function fetchText(url, helper) {
+  try {
+    const res = await fetch(url, { mode: 'cors', credentials: 'omit' });
+    if (res.ok) return await res.text();
+  } catch { /* blocked by the site (CORS); try the helper */ }
+  if (!helper) throw new Error('the site blocks other apps from reading it, and no fetch helper is set up');
+  const res = await fetch(helper.replace(/\/$/, '') + '/?url=' + encodeURIComponent(url));
+  if (!res.ok) throw new Error(`the fetch helper answered ${res.status}: ${(await res.text()).slice(0, 120)}`);
+  return res.text();
+}
+
+/** Fetch a recipe page (directly, or through your fetch helper) and read its recipe data. */
+export async function importFromURL(url, helper) {
+  const html = await fetchText(url, helper);
   const r = parseHTML(html, url);
-  if (!r) throw new Error('No recipe data found on that page');
-  return r;
+  if (!r) throw new Error('no recipe data found on that page');
+  return { ...r, ...guessType(r) };
+}
+
+/** Quick check that the helper is reachable. */
+export async function testHelper(helper) {
+  const res = await fetch(helper.replace(/\/$/, '') + '/?ping=1');
+  return res.ok && (await res.text()).includes('ok');
 }
 
 const QTY_START = /^\s*([\d½⅓⅔¼¾⅛]|one\b|a\b|an\b)/i;
@@ -107,7 +135,7 @@ const QTY_START = /^\s*([\d½⅓⅔¼¾⅛]|one\b|a\b|an\b)/i;
 export function parsePastedText(text, url) {
   if (/<script|<html|"@type"/i.test(text)) {
     const r = parseHTML(/<html|<script/i.test(text) ? text : `<script type="application/ld+json">${text}</script>`, url);
-    if (r) return r;
+    if (r) return { ...r, ...guessType(r) };
   }
   const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
   const ingIdx = lines.findIndex(l => /^ingredients?\b/i.test(l));
@@ -127,7 +155,7 @@ export function parsePastedText(text, url) {
   steps = steps.map(s => s.replace(/^(step\s*)?\d+[.):]?\s*/i, '')).filter(s => s.length > 3);
   const servM = text.match(/(?:serves|servings|yield)\s*:?\s*(\d+)/i);
   const kcalM = text.match(/(\d{2,4})\s*(?:kcal|calories)/i);
-  return {
+  const draft = {
     name: name || 'Imported recipe',
     cuisine: guessCuisine(name + ' ' + ingredients.join(' ')),
     servings: servM ? +servM[1] : 4,
@@ -139,4 +167,5 @@ export function parsePastedText(text, url) {
     source: url || '',
     tags: [],
   };
+  return { ...draft, ...guessType(draft) };
 }

@@ -1,14 +1,17 @@
 // Tiny IndexedDB wrapper. Everything is stored on this device only.
 const DB_NAME = 'meal-planner';
-const DB_VERSION = 1;
+const DB_VERSION = 2; // v2 = meals/sides/dressings model; older data is cleared (fresh start)
 let dbp = null;
 
 function open() {
   if (dbp) return dbp;
   dbp = new Promise((resolve, reject) => {
     const req = indexedDB.open(DB_NAME, DB_VERSION);
-    req.onupgradeneeded = () => {
+    req.onupgradeneeded = e => {
       const db = req.result;
+      if (e.oldVersion > 0 && e.oldVersion < 2) {
+        for (const s of ['recipes', 'plans', 'kv']) if (db.objectStoreNames.contains(s)) db.deleteObjectStore(s);
+      }
       if (!db.objectStoreNames.contains('recipes')) db.createObjectStore('recipes', { keyPath: 'id' });
       if (!db.objectStoreNames.contains('plans')) db.createObjectStore('plans', { keyPath: 'weekStart' });
       if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv', { keyPath: 'key' });

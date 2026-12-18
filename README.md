@@ -1,16 +1,21 @@
 # Meal Planner
 
-A weekly healthy-dinner planner that runs on an Android phone or tablet, works offline, and keeps all data on the device.
+A weekly healthy-dinner planner for Android (phone or tablet). It works offline and keeps all data on the device.
 
 ## What it does
-- **Recipes**: browse by cuisine, search, favorite, add your own, or import from a link or pasted text.
-  Calories and macros are estimated from the ingredient list (USDA-based table in `js/nutrition.js`), or you can type them.
-- **Weekly plan**: 7 dinners. Each dinner is cooked with extra, and one portion becomes the next day's lunch.
-  Lunch + dinner = your daily calorie target. Your portion size is scaled (0.5×–2×, configurable) to hit it.
-- **Generate**: fills the week, mixing cuisines, avoiding repeats and last week's dinners, and preferring favorites. Lock meals to keep them, swap single days, or choose any recipe.
-- **Shopping list**: built from the week, scaled for everyone at dinner plus leftovers, with checkboxes, extras and Share.
-- **Backup**: Settings → Export/Import backup (one JSON file). Use it to move data between devices.
-- **Share to app**: once installed, use Chrome's Share → Meal Planner on a recipe page to import it.
+- **Plates**: each dinner is either a **whole meal** (chili, stir-fry with rice) or a **main + up to 2 sides**
+  (starch, veg or salad). Every side can be swapped, chosen or removed on its own. Whole meals can get an optional side.
+- **Make-ahead dressings**: salads use a batch dressing. The plan shows tablespoons per serving, and the
+  **Make ahead** panel shows how much to make this week. Tick "already made" in Shopping to drop its ingredients.
+- **Leftovers**: dinner is cooked with extra, and the whole plate (sides too) becomes the next day's lunch.
+- **Calories**: lunch + dinner = your daily target. Your plate is scaled (0.5×–2×) to hit it.
+- **Likes and dislikes**: list foods you dislike (never auto-planned) and like (planned more often). Use 👍/👎 on any
+  recipe, or answer "How was it?" on past days.
+- **Smarter shopping**: the generator prefers weeks that reuse fresh ingredients and use up whole packs
+  (e.g. one pack of chicken thighs across two meals). The same protein appears at most twice a week. Strength: Settings → Shopping.
+- **Library**: 211 built-in recipes (104 dinners, 90 sides incl. 40 salads, 16 dressings). Browse more from TheMealDB
+  (healthy-ish filter, you choose what to add). Import from any link (with the fetch helper) or paste text.
+- **Backup**: Settings → Export/Import backup.
 
 ## Run it on your computer
 ```powershell
@@ -18,20 +23,29 @@ python -m http.server 8123 --directory meal-planner
 ```
 Then open http://localhost:8123.
 
-## Put it on your Android phone
-Installing it and using it offline need the files served over **HTTPS**. Any free static host works, for example:
-1. **Netlify Drop**: go to app.netlify.com/drop and drag the `meal-planner` folder onto the page. You get an https link.
-2. **GitHub Pages**: push this folder to a repo, then turn on Pages in the repo settings.
+## Updating the GitHub Pages site
+Upload the contents of this folder again (drag onto the repo's "Add file → Upload files" page, then Commit).
+Files in this version: `index.html`, `sw.js`, `manifest.webmanifest`, `README.md`, `css/`, `icons/`, and `js/`,
+including the new `js/library/` folder and `js/mealdb.js`. `js/samples.js` is no longer used, so you can delete it from the repo.
+The `worker/` folder is not needed on GitHub.
 
-On the phone, open the link in **Chrome**, then go to menu ⋮ → **Add to Home screen / Install app**. After that it runs from the home screen with no internet.
-The host only serves the app's files. Your recipes and plans never leave the phone.
+The first time the phone opens the new version, it starts fresh: old recipes and plans are cleared and the new library loads.
+
+## Fetch helper (makes "import from link" work on most sites)
+Recipe sites block apps from reading their pages. This free Cloudflare Worker reads the page for you and returns
+only the recipe data.
+1. Create a free account at dash.cloudflare.com.
+2. Go to **Workers & Pages → Create → Create Worker**, name it e.g. `meal-fetch`, and click **Deploy**.
+3. Click **Edit code**, replace everything with the contents of `worker/fetch-helper.js`, and change the
+   `ALLOWED_ORIGIN` line to your site, e.g. `https://yourname.github.io`, with no path and no trailing slash.
+   Click **Deploy**.
+4. Copy the worker address (like `https://meal-fetch.yourname.workers.dev`), paste it into the app under
+   **Settings → Fetch helper**, tap **Test helper**, then **Save settings**.
+Free tier: 100,000 requests a day, far more than you'll need.
 
 ## Files
-- `index.html`, `css/app.css`: page and styles
-- `js/app.js`: screens and navigation
-- `js/planner.js`: week logic, portion sizing, generator, shopping list
-- `js/nutrition.js`: ingredient parser and calorie estimator
-- `js/importer.js`: link and paste import (schema.org Recipe data)
-- `js/samples.js`: 24 starter recipes (removable in Settings)
-- `js/db.js`: on-device storage (IndexedDB)
-- `sw.js`, `manifest.webmanifest`, `icons/`: offline support and install
+- `js/app.js`: screens; `js/planner.js`: plates, generator, shopping overlap, shopping list
+- `js/nutrition.js`: ingredient parser and calorie table; `js/importer.js`: link/paste import
+- `js/mealdb.js`: TheMealDB browsing; `js/library/`: built-in recipes (bump `LIBRARY_VERSION` after edits)
+- `js/db.js`: on-device storage; `sw.js`, `manifest.webmanifest`, `icons/`: offline + install
+- `worker/fetch-helper.js`: the Cloudflare Worker

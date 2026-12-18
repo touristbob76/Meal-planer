@@ -1,4 +1,4 @@
-// Ingredient parsing + calorie/macro estimation.
+﻿// Ingredient parsing + calorie/macro estimation.
 // Values are approximate, per 100 g, based on typical USDA FoodData Central figures.
 // cup = grams in one US cup, each = grams in one piece, can = grams in a typical can (drained where relevant).
 
@@ -9,16 +9,17 @@ export const FOODS = [
   // Meat & fish
   F('chicken-breast', ['chicken breast', 'chicken breasts', 'chicken tenders', 'chicken'], 'Meat & Fish', 120, 22.5, 0, 2.6, { each: 200, cup: 140 }),
   F('chicken-thigh', ['chicken thigh', 'chicken thighs'], 'Meat & Fish', 121, 19.7, 0, 4.1, { each: 110, cup: 140 }),
-  F('ground-turkey', ['ground turkey', 'turkey mince', 'lean ground turkey', 'turkey'], 'Meat & Fish', 150, 19, 0, 8, { cup: 225 }),
+  F('ground-turkey', ['ground turkey', 'turkey mince', 'lean ground turkey', 'ground chicken', 'turkey breast', 'turkey'], 'Meat & Fish', 150, 19, 0, 8, { cup: 225 }),
   F('ground-beef', ['lean ground beef', 'ground beef', 'beef mince', 'minced beef'], 'Meat & Fish', 176, 20, 0, 10, { cup: 225 }),
   F('beef-steak', ['sirloin', 'flank steak', 'steak', 'beef strips', 'stew beef', 'beef chuck', 'beef'], 'Meat & Fish', 160, 22, 0, 7, { each: 225, cup: 150 }),
   F('pork-loin', ['pork tenderloin', 'pork loin', 'pork chop', 'pork chops', 'pork'], 'Meat & Fish', 143, 21, 0, 6, { each: 170 }),
-  F('salmon', ['salmon fillet', 'salmon fillets', 'salmon'], 'Meat & Fish', 208, 20, 0, 13, { each: 150 }),
-  F('white-fish', ['cod', 'tilapia', 'halibut', 'haddock', 'white fish', 'whitefish', 'pollock'], 'Meat & Fish', 85, 18.5, 0, 0.8, { each: 150 }),
-  F('shrimp', ['shrimp', 'prawns', 'prawn'], 'Meat & Fish', 85, 20, 0, 0.5, { each: 12, cup: 145 }),
+  F('salmon', ['salmon fillet', 'salmon fillets', 'salmon', 'trout', 'arctic char'], 'Meat & Fish', 208, 20, 0, 13, { each: 150 }),
+  F('white-fish', ['cod', 'mahi mahi', 'mahi-mahi', 'snapper', 'tilapia', 'halibut', 'haddock', 'white fish', 'whitefish', 'pollock'], 'Meat & Fish', 85, 18.5, 0, 0.8, { each: 150 }),
+  F('shrimp', ['shrimp', 'prawns', 'prawn', 'scallops'], 'Meat & Fish', 85, 20, 0, 0.5, { each: 12, cup: 145 }),
   F('tuna-can', ['canned tuna', 'tuna'], 'Meat & Fish', 116, 26, 0, 1, { can: 140, cup: 150 }),
   F('turkey-bacon', ['turkey bacon'], 'Meat & Fish', 226, 17, 2, 16, { each: 14, slice: 14 }),
   F('bacon', ['bacon'], 'Meat & Fish', 541, 37, 1.4, 42, { each: 8, slice: 8 }),
+  F('chorizo', ['chorizo', 'pancetta', 'salami'], 'Meat & Fish', 455, 24, 2, 38, { each: 60, cup: 130 }),
   F('chicken-sausage', ['chicken sausage', 'turkey sausage'], 'Meat & Fish', 170, 15, 3, 10, { each: 85 }),
   // Eggs, dairy
   F('egg-white', ['egg whites', 'egg white'], 'Dairy & Eggs', 52, 11, 0.7, 0.2, { each: 33, cup: 243 }),
@@ -44,7 +45,7 @@ export const FOODS = [
   // Grains & starches
   F('brown-rice', ['brown rice'], 'Pantry', 367, 7.5, 77, 3, { cup: 185 }, { cooked: 'brown-rice-cooked' }),
   F('brown-rice-cooked', ['cooked brown rice'], 'Pantry', 123, 2.7, 26, 1, { cup: 195 }),
-  F('white-rice', ['jasmine rice', 'basmati rice', 'white rice', 'rice'], 'Pantry', 365, 7, 80, 0.7, { cup: 185 }, { cooked: 'white-rice-cooked' }),
+  F('white-rice', ['jasmine rice', 'basmati rice', 'white rice', 'wild rice', 'rice'], 'Pantry', 365, 7, 80, 0.7, { cup: 185 }, { cooked: 'white-rice-cooked' }),
   F('white-rice-cooked', ['cooked rice', 'cooked white rice'], 'Pantry', 130, 2.7, 28, 0.3, { cup: 158 }),
   F('cauliflower-rice', ['cauliflower rice', 'riced cauliflower'], 'Produce', 25, 2, 5, 0.3, { cup: 107 }),
   F('quinoa', ['quinoa'], 'Pantry', 368, 14, 64, 6, { cup: 170 }, { cooked: 'quinoa-cooked' }),
@@ -69,10 +70,10 @@ export const FOODS = [
   F('shallot', ['shallots', 'shallot'], 'Produce', 72, 2.5, 17, 0.1, { each: 30, cup: 160 }),
   F('green-onion', ['green onions', 'green onion', 'scallions', 'scallion', 'spring onions'], 'Produce', 32, 1.8, 7, 0.2, { each: 15, cup: 100, bunch: 100 }),
   F('garlic', ['garlic cloves', 'garlic'], 'Produce', 149, 6.4, 33, 0.5, { each: 3, cup: 136, head: 40 }),
-  F('ginger', ['fresh ginger', 'ginger root', 'ginger'], 'Produce', 80, 1.8, 18, 0.8, { cup: 96, each: 15 }),
+  F('ginger', ['fresh ginger', 'ginger root', 'galangal paste', 'galangal', 'lemongrass stalks', 'lemongrass', 'ginger'], 'Produce', 80, 1.8, 18, 0.8, { cup: 96, each: 15 }),
   F('bell-pepper', ['red bell peppers', 'bell peppers', 'bell pepper', 'red pepper', 'green pepper', 'peppers', 'pepper strips'], 'Produce', 26, 1, 6, 0.3, { each: 120, cup: 150 }),
-  F('jalapeno', ['jalapeños', 'jalapeno', 'jalapeño', 'chili pepper', 'chile'], 'Produce', 29, 0.9, 6.5, 0.4, { each: 14, cup: 90 }),
-  F('zucchini', ['zucchini', 'courgette', 'yellow squash', 'summer squash'], 'Produce', 17, 1.2, 3.1, 0.3, { each: 200, cup: 124 }),
+  F('jalapeno', ['jalapeños', 'jalapeno', 'jalapeño', 'chili pepper', 'chile', 'birds-eye chillies', 'birds-eye chilli', 'red chillies', 'red chilli', 'green chilli', 'chillies', 'chilli', 'chilies', 'chili'], 'Produce', 29, 0.9, 6.5, 0.4, { each: 14, cup: 90 }),
+  F('zucchini', ['zucchini', 'courgettes', 'courgette', 'yellow squash', 'summer squash'], 'Produce', 17, 1.2, 3.1, 0.3, { each: 200, cup: 124 }),
   F('broccoli', ['broccoli florets', 'broccoli'], 'Produce', 34, 2.8, 7, 0.4, { cup: 91, each: 300, head: 300 }),
   F('cauliflower', ['cauliflower florets', 'cauliflower'], 'Produce', 25, 1.9, 5, 0.3, { cup: 107, each: 575, head: 575 }),
   F('spinach', ['baby spinach', 'spinach'], 'Produce', 23, 2.9, 3.6, 0.4, { cup: 30 }),
@@ -80,7 +81,7 @@ export const FOODS = [
   F('carrot', ['carrots', 'carrot'], 'Produce', 41, 0.9, 9.6, 0.2, { each: 61, cup: 128 }),
   F('celery', ['celery'], 'Produce', 16, 0.7, 3, 0.2, { each: 40, stalk: 40, cup: 101 }),
   F('cherry-tomatoes', ['cherry tomatoes', 'grape tomatoes'], 'Produce', 18, 0.9, 3.9, 0.2, { each: 17, cup: 149 }),
-  F('diced-tomatoes', ['diced tomatoes', 'canned tomatoes', 'whole tomatoes', 'fire-roasted tomatoes'], 'Pantry', 24, 1.1, 5, 0.2, { cup: 240, can: 411 }),
+  F('diced-tomatoes', ['diced tomatoes', 'canned tomatoes', 'chopped tomatoes', 'tinned tomatoes', 'tinned tomatos', 'plum tomatoes', 'whole tomatoes', 'fire-roasted tomatoes'], 'Pantry', 24, 1.1, 5, 0.2, { cup: 240, can: 411 }),
   F('crushed-tomatoes', ['crushed tomatoes', 'tomato puree', 'tomato sauce', 'passata'], 'Pantry', 32, 1.6, 7, 0.3, { cup: 245, can: 411 }),
   F('tomato-paste', ['tomato paste'], 'Pantry', 82, 4.3, 19, 0.5, { cup: 262, can: 170 }),
   F('marinara', ['marinara sauce', 'marinara', 'pasta sauce'], 'Pantry', 50, 1.5, 8, 1.5, { cup: 250 }),
@@ -88,23 +89,46 @@ export const FOODS = [
   F('mushrooms', ['cremini mushrooms', 'mushrooms', 'mushroom'], 'Produce', 22, 3.1, 3.3, 0.3, { each: 18, cup: 70 }),
   F('green-beans', ['green beans'], 'Produce', 31, 1.8, 7, 0.2, { cup: 110 }),
   F('asparagus', ['asparagus'], 'Produce', 20, 2.2, 3.9, 0.1, { each: 16, cup: 134, bunch: 450 }),
-  F('cabbage', ['red cabbage', 'green cabbage', 'coleslaw mix', 'slaw mix', 'cabbage'], 'Produce', 25, 1.3, 5.8, 0.1, { cup: 89, each: 900, head: 900 }),
+  F('cabbage', ['red cabbage', 'green cabbage', 'coleslaw mix', 'slaw mix', 'chinese leaf', 'napa cabbage', 'savoy cabbage', 'cabbage'], 'Produce', 25, 1.3, 5.8, 0.1, { cup: 89, each: 900, head: 900 }),
   F('bok-choy', ['baby bok choy', 'bok choy', 'pak choi'], 'Produce', 13, 1.5, 2.2, 0.2, { cup: 70, each: 100, head: 100 }),
   F('lettuce', ['romaine', 'butter lettuce', 'lettuce leaves', 'lettuce', 'mixed greens', 'salad greens', 'arugula'], 'Produce', 17, 1.2, 3.3, 0.3, { cup: 47, each: 8, leaf: 8, head: 600 }),
   F('cucumber', ['english cucumber', 'cucumbers', 'cucumber'], 'Produce', 15, 0.7, 3.6, 0.1, { each: 300, cup: 120 }),
   F('avocado', ['avocados', 'avocado'], 'Produce', 160, 2, 8.5, 14.7, { each: 150, cup: 150 }),
-  F('corn', ['corn kernels', 'sweet corn', 'corn'], 'Frozen', 86, 3.3, 19, 1.4, { cup: 145, each: 100, can: 250 }),
+  F('corn', ['corn kernels', 'sweet corn', 'sweetcorn', 'corn'], 'Frozen', 86, 3.3, 19, 1.4, { cup: 145, each: 100, can: 250 }),
   F('peas', ['frozen peas', 'green peas', 'peas', 'snap peas', 'snow peas'], 'Frozen', 81, 5.4, 14.5, 0.4, { cup: 145 }),
   F('eggplant', ['eggplant', 'aubergine'], 'Produce', 25, 1, 5.9, 0.2, { each: 450, cup: 82 }),
   F('butternut', ['butternut squash', 'squash', 'pumpkin puree', 'pumpkin'], 'Produce', 45, 1, 11.7, 0.1, { cup: 140, each: 1100 }),
   F('olives', ['kalamata olives', 'black olives', 'olives'], 'Pantry', 115, 0.8, 6, 10.7, { each: 4, cup: 135 }),
   F('artichokes', ['artichoke hearts', 'artichokes'], 'Pantry', 47, 3.3, 10.5, 0.2, { cup: 168, can: 240 }),
   F('roasted-peppers', ['roasted red peppers'], 'Pantry', 26, 1, 5, 0.3, { cup: 150, each: 70 }),
+  F('sprouts', ['bean sprouts', 'bamboo shoots', 'bamboo shoot', 'water chestnuts', 'sprouts'], 'Produce', 30, 3, 6, 0.2, { cup: 104 }),
+  F('radish',['radishes', 'radish'], 'Produce', 16, 0.7, 3.4, 0.1, { each: 5, cup: 116, bunch: 200 }),
+  F('beet', ['beets', 'beet', 'beetroot'], 'Produce', 43, 1.6, 10, 0.2, { each: 130, cup: 136 }),
+  F('brussels', ['brussels sprouts', 'brussels sprout'], 'Produce', 43, 3.4, 9, 0.3, { each: 19, cup: 88 }),
+  F('fennel', ['fennel bulb', 'fennel'], 'Produce', 31, 1.2, 7.3, 0.2, { each: 235, cup: 87 }),
+  F('leek', ['leeks', 'leek'], 'Produce', 61, 1.5, 14, 0.3, { each: 89, cup: 89 }),
+  F('parsnip', ['parsnips', 'parsnip', 'turnips', 'turnip'], 'Produce', 75, 1.2, 18, 0.3, { each: 130, cup: 133 }),
+  F('okra', ['okra'], 'Produce', 33, 1.9, 7.5, 0.2, { cup: 100 }),
+  F('chard', ['swiss chard', 'chard', 'collard greens', 'collards'], 'Produce', 25, 2, 4.5, 0.3, { cup: 36, bunch: 300 }),
+  F('orange-juice', ['orange juice'], 'Produce', 45, 0.7, 10.4, 0.2, { cup: 248 }),
+  F('orange', ['oranges', 'orange', 'clementines', 'clementine', 'mandarin'], 'Produce', 47, 0.9, 12, 0.1, { each: 130, cup: 180 }),
+  F('berries', ['strawberries', 'blueberries', 'raspberries', 'berries'], 'Produce', 40, 0.8, 9.5, 0.4, { cup: 150, each: 12 }),
+  F('pear', ['pears', 'pear'], 'Produce', 57, 0.4, 15, 0.1, { each: 178, cup: 140 }),
+  F('pomegranate', ['pomegranate seeds', 'pomegranate arils'], 'Produce', 83, 1.7, 19, 1.2, { cup: 174 }),
+  F('goat-cheese', ['goat cheese', 'chevre', 'blue cheese', 'gorgonzola'], 'Dairy & Eggs', 330, 20, 2, 27, { cup: 120 }),
+  F('ricotta', ['part-skim ricotta', 'ricotta'], 'Dairy & Eggs', 138, 11, 5, 8, { cup: 246 }),
+  F('buttermilk', ['buttermilk'], 'Dairy & Eggs', 40, 3.3, 4.8, 0.9, { cup: 245 }),
+  F('polenta', ['polenta', 'cornmeal', 'grits'], 'Pantry', 370, 8, 79, 1.8, { cup: 160 }),
+  F('capers', ['capers'], 'Pantry', 23, 2.4, 4.9, 0.9, { cup: 135 }),
+  F('sun-dried', ['sun-dried tomatoes'], 'Pantry', 213, 5, 23, 14, { cup: 110 }),
+  F('miso', ['white miso', 'miso paste', 'miso'], 'Pantry', 198, 12, 26, 6, { cup: 275 }),
+  F('mirin', ['mirin'], 'Pantry', 240, 0.2, 43, 0, { cup: 240 }),
+  F('lamb', ['lean ground lamb', 'lamb'], 'Meat & Fish', 200, 20, 0, 13, { cup: 225, each: 150 }),
   // Fruit
   F('lemon-juice', ['lemon juice'], 'Produce', 22, 0.4, 6.9, 0.2, { cup: 244 }),
   F('lime-juice', ['lime juice'], 'Produce', 25, 0.4, 8.4, 0.1, { cup: 242 }),
-  F('lemon', ['lemons', 'lemon'], 'Produce', 29, 1.1, 9.3, 0.3, { each: 60 }),
-  F('lime', ['limes', 'lime'], 'Produce', 30, 0.7, 10.5, 0.2, { each: 67 }),
+  F('lemon', ['lemon zest', 'lemons', 'lemon'], 'Produce', 29, 1.1, 9.3, 0.3, { each: 60, cup: 96 }),
+  F('lime', ['lime zest', 'limes', 'lime'], 'Produce', 30, 0.7, 10.5, 0.2, { each: 67, cup: 96 }),
   F('mango', ['mango'], 'Produce', 60, 0.8, 15, 0.4, { each: 200, cup: 165 }),
   F('pineapple', ['pineapple'], 'Produce', 50, 0.5, 13, 0.1, { cup: 165 }),
   F('apple', ['apples', 'apple'], 'Produce', 52, 0.3, 14, 0.2, { each: 182, cup: 125 }),
@@ -115,17 +139,17 @@ export const FOODS = [
   F('peanut-butter', ['peanut butter', 'almond butter'], 'Pantry', 588, 25, 20, 50, { cup: 258 }),
   F('tahini', ['tahini'], 'Pantry', 595, 17, 21, 54, { cup: 240 }),
   F('nuts', ['peanuts', 'cashews', 'almonds', 'walnuts', 'pine nuts', 'pecans', 'nuts'], 'Pantry', 600, 20, 20, 52, { cup: 140 }),
-  F('seeds', ['sesame seeds', 'pumpkin seeds', 'sunflower seeds', 'chia seeds'], 'Pantry', 570, 19, 23, 48, { cup: 144 }),
+  F('seeds', ['sesame seeds', 'pumpkin seeds', 'pepitas', 'sunflower seeds', 'chia seeds', 'poppy seeds'], 'Pantry', 570, 19, 23, 48, { cup: 144 }),
   F('coconut-milk-light', ['light coconut milk', 'lite coconut milk'], 'Pantry', 74, 0.7, 2.8, 6.6, { cup: 240, can: 400 }),
-  F('coconut-milk', ['coconut milk'], 'Pantry', 197, 2, 2.8, 21, { cup: 240, can: 400 }),
+  F('coconut-milk', ['coconut milk', 'coconut cream'], 'Pantry', 197, 2, 2.8, 21, { cup: 240, can: 400 }),
   F('hummus', ['hummus'], 'Pantry', 166, 7.9, 14, 9.6, { cup: 246 }),
   // Sauces & condiments
   F('soy-sauce', ['low-sodium soy sauce', 'soy sauce', 'tamari', 'coconut aminos'], 'Pantry', 53, 8, 5, 0.1, { cup: 255 }),
-  F('fish-sauce', ['fish sauce'], 'Pantry', 35, 5, 3.6, 0, { cup: 288 }),
-  F('hoisin', ['hoisin sauce', 'hoisin', 'oyster sauce', 'teriyaki sauce'], 'Pantry', 220, 3.3, 44, 3.4, { cup: 256 }),
+  F('fish-sauce', ['fish sauce', 'worcestershire sauce', 'worcestershire'], 'Pantry', 35, 5, 3.6, 0, { cup: 288 }),
+  F('hoisin', ['hoisin sauce', 'hoisin', 'oyster sauce', 'teriyaki sauce', 'sweet chilli sauce', 'sweet chili sauce', 'chilli jam'], 'Pantry', 220, 3.3, 44, 3.4, { cup: 256 }),
   F('gochujang', ['gochujang', 'chili garlic sauce', 'sambal'], 'Pantry', 200, 4, 40, 2, { cup: 260 }),
-  F('sriracha', ['sriracha', 'hot sauce'], 'Pantry', 93, 2, 19, 0.9, { cup: 280 }),
-  F('curry-paste', ['red curry paste', 'green curry paste', 'curry paste'], 'Pantry', 120, 2, 14, 6, { cup: 240 }),
+  F('sriracha', ['sriracha', 'hot sauce', 'chipotle in adobo', 'chipotle peppers', 'chipotle'], 'Pantry', 93, 2, 19, 0.9, { cup: 280 }),
+  F('curry-paste', ['red curry paste', 'green curry paste', 'curry paste', 'tamarind paste', 'tamarind'], 'Pantry', 120, 2, 14, 6, { cup: 240 }),
   F('salsa', ['salsa verde', 'salsa'], 'Pantry', 36, 1.5, 7, 0.2, { cup: 260 }),
   F('enchilada-sauce', ['enchilada sauce'], 'Pantry', 40, 1, 7, 1.2, { cup: 245, can: 284 }),
   F('bbq-sauce', ['bbq sauce', 'barbecue sauce'], 'Pantry', 172, 0.8, 41, 0.6, { cup: 280 }),
@@ -134,7 +158,7 @@ export const FOODS = [
   F('mayo', ['light mayonnaise', 'mayonnaise', 'mayo'], 'Pantry', 324, 1, 9, 33, { cup: 232 }),
   F('pesto', ['pesto'], 'Pantry', 450, 5, 6, 45, { cup: 260 }),
   F('balsamic', ['balsamic vinegar', 'balsamic'], 'Pantry', 88, 0.5, 17, 0, { cup: 255 }),
-  F('vinegar', ['red wine vinegar', 'white wine vinegar', 'rice vinegar', 'apple cider vinegar', 'vinegar'], 'Pantry', 19, 0, 0.9, 0, { cup: 240 }),
+  F('vinegar', ['red wine vinegar', 'sherry vinegar', 'white wine vinegar', 'rice vinegar', 'apple cider vinegar', 'vinegar'], 'Pantry', 19, 0, 0.9, 0, { cup: 240 }),
   F('honey', ['honey', 'agave'], 'Pantry', 304, 0.3, 82, 0, { cup: 339 }),
   F('maple', ['maple syrup'], 'Pantry', 260, 0, 67, 0.1, { cup: 315 }),
   F('sugar', ['brown sugar', 'sugar', 'coconut sugar'], 'Pantry', 380, 0, 98, 0, { cup: 220 }),
@@ -142,8 +166,8 @@ export const FOODS = [
   F('wine', ['dry white wine', 'white wine', 'red wine'], 'Pantry', 82, 0.1, 2.6, 0, { cup: 240 }),
   // Herbs & spices (small quantities)
   F('fresh-herbs', ['cilantro', 'parsley', 'basil', 'mint', 'dill', 'chives', 'fresh herbs'], 'Produce', 23, 2.5, 3.7, 0.6, { cup: 16, bunch: 50, each: 1, sprig: 1 }),
-  F('spice', ['garlic powder', 'onion powder', 'chili powder', 'smoked paprika', 'paprika', 'ground cumin', 'cumin', 'coriander', 'turmeric', 'garam masala', 'curry powder', 'cinnamon', 'oregano', 'thyme', 'rosemary', 'italian seasoning', 'red pepper flakes', 'chili flakes', 'cayenne', 'five-spice', 'za\'atar', 'sumac', 'bay leaves', 'bay leaf', 'black pepper', 'taco seasoning', 'cajun seasoning', 'everything seasoning', 'herbs de provence', 'nutmeg', 'allspice', 'cardamom', 'spices'], 'Spices', 300, 12, 55, 8, { cup: 96, each: 0.2 }),
-  F('salt', ['kosher salt', 'sea salt', 'salt and pepper', 'salt', 'pepper'], 'Spices', 0, 0, 0, 0, { cup: 290 }),
+  F('spice', ['garlic powder', 'onion powder', 'chili powder', 'smoked paprika', 'paprika', 'ground cumin', 'cumin', 'coriander', 'turmeric', 'garam masala', 'curry powder', 'cinnamon', 'five spice powder', 'five spice', 'oregano', 'thyme', 'rosemary', 'italian seasoning', 'red pepper flakes', 'chili flakes', 'cayenne', 'five-spice', 'za\'atar', 'sumac', 'bay leaves', 'bay leaf', 'black pepper', 'taco seasoning', 'cajun seasoning', 'everything seasoning', 'herbs de provence', 'ground ginger', 'chinese five-spice', 'nutmeg', 'allspice', 'cardamom', 'spices'], 'Spices', 300, 12, 55, 8, { cup: 96, each: 0.2 }),
+  F('salt', ['kosher salt', 'sea salt', 'salt and pepper', 'stock cube', 'bouillon cube', 'salt', 'pepper'], 'Spices', 0, 0, 0, 0, { cup: 290 }),
   F('water', ['water', 'ice'], 'Other', 0, 0, 0, 0, { cup: 240 }),
 ];
 
@@ -162,7 +186,7 @@ const UNIT_ALIASES = {
   ml: ['ml', 'milliliter', 'milliliters', 'millilitre', 'millilitres'],
   l: ['l', 'liter', 'liters', 'litre', 'litres'],
   cup: ['cup', 'cups', 'c'],
-  tbsp: ['tbsp', 'tbsps', 'tbs', 'tablespoon', 'tablespoons', 'tbl', 'T'],
+  tbsp: ['tbsp', 'tbsps', 'tbs', 'tbls', 'tblsp', 'tblspn', 'tablesp', 'tablespoon', 'tablespoons', 'tbl', 'T'],
   tsp: ['tsp', 'tsps', 'teaspoon', 'teaspoons', 't'],
   can: ['can', 'cans', 'tin', 'tins', 'jar', 'jars'],
   clove: ['clove', 'cloves'],
@@ -175,7 +199,7 @@ const UNIT_ALIASES = {
   piece: ['piece', 'pieces', 'fillet', 'fillets', 'breast', 'breasts', 'thigh', 'thighs', 'whole', 'each'],
   pinch: ['pinch', 'pinches', 'dash', 'dashes'],
   pkg: ['package', 'packages', 'pkg', 'pack', 'packet', 'bag', 'bags', 'block', 'blocks'],
-  handful: ['handful', 'handfuls'],
+  handful: ['handful', 'handfuls', 'handfull', 'handfulls'],
   qt: ['quart', 'quarts', 'qt'],
   pint: ['pint', 'pints', 'pt'],
 };
@@ -204,6 +228,10 @@ export function parseIngredient(line) {
   let s = raw.replace(/[½⅓⅔¼¾⅕⅛⅜⅝⅞⅙]/g, ch => ' ' + UNICODE_FRAC[ch]).replace(/(\d)\s+(\d\/)/, '$1 $2');
   s = s.replace(/^[-•*▢□◻️\s]+/, '').replace(/\s+/g, ' ').trim();
   // "Juice of 1 lemon" -> "1 lemon juice" (≈ 3 tbsp per lemon, 2 per lime)
+  // "Zest of 1 lemon" -> 1 tsp zest per fruit
+  const zm = s.match(/^zest of (\S+) (lemons?|limes?|oranges?)\b/i);
+  if (zm) s = `${parseNumber(zm[1]) || 1} tsp ${zm[2].replace(/s$/, '')} zest`;
+  s = s.replace(/^(zest and juice|juice and zest|juice\/zest|zest\/juice) of /i, 'juice of ');
   const jm = s.match(/^juice of (\S+) (lemons?|limes?)\b(.*)$/i);
   if (jm) s = `${jm[1]} ${/lemon/i.test(jm[2]) ? '3 tbsp lemon juice' : '2 tbsp lime juice'}`.replace(/^(\S+) (\d+) tbsp/, (_, a, b) => `${(parseNumber(a) || 1) * b} tbsp`);
   let qty = null;
@@ -290,7 +318,7 @@ export function toGrams(p, food) {
   }
 }
 
-const TO_TASTE = /\bto taste\b|\bfor serving\b|\boptional\b|\bfor garnish\b/i;
+const TO_TASTE = /\bto taste\b|\bfor serving\b|\bto serve\b|\boptional\b|\bfor garnish\b|\bfor frying\b/i;
 
 /** Estimate a whole recipe. Returns totals + per-serving + list of lines we could not count. */
 export function estimateRecipe(ingredientLines, servings = 1) {
