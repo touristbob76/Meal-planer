@@ -38,7 +38,7 @@ const PLANT_PROTEIN = new Set(['tofu', 'chickpeas', 'lentils', 'lentils-cooked',
 
 // Typical store package sizes in grams, used to reduce half-used packs.
 const PACKS = {
-  'chicken-thigh': 900, 'chicken-breast': 900, 'ground-turkey': 454, 'ground-beef': 454, salmon: 450, shrimp: 454,
+  'chicken-thigh': 900, 'chicken-breast': 900, 'ground-turkey': 454, 'turkey-breast': 900, ham: 454, 'ground-beef': 454, salmon: 450, shrimp: 454,
   'white-fish:cod': 454, 'white-fish:tilapia': 454, 'beef-steak:flank steak': 680, 'beef-steak:sirloin': 680, 'pork-loin:pork tenderloin': 560,
   tofu: 400, 'chicken-sausage': 340, 'turkey-bacon': 340,
   'fresh-herbs:cilantro': 50, 'fresh-herbs:parsley': 50, 'fresh-herbs:basil': 30, 'fresh-herbs:mint': 30, 'fresh-herbs:dill': 30,
@@ -169,7 +169,7 @@ const OVERLAP = { off: 0, some: 1, strong: 2.5 };
 export function makeContext(recipes, settings, recentIds = new Set()) {
   const dislikes = settings.dislikes || []; const likes = settings.likes || [];
   const allowed = settings.genCuisines?.length ? new Set(settings.genCuisines) : null;
-  const ok = r => r.rating !== -1 && !foodsIn(r, dislikes).length;
+  const ok = r => !r.retired && r.rating !== -1 && !foodsIn(r, dislikes).length;
   const byId = Object.fromEntries(recipes.map(r => [r.id, r]));
   let mains = recipes.filter(r => isMainType(r) && ok(r) && (!allowed || allowed.has(r.cuisine)));
   if (!mains.length) mains = recipes.filter(r => isMainType(r) && ok(r));

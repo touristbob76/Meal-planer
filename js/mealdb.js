@@ -14,6 +14,8 @@ export const toCuisine = area => AREA_TO_CUISINE[area] || area || 'Other';
 const UNHEALTHY = /deep[- ]?fr|battered|doughnut|donut|fritter|cheesecake|\bcake\b|brownie|pudding|pastry|pie\b|tart\b|cookie|fudge|toffee|syrup sponge|crumble|scone|pancake|waffle|bacon sandwich|full english|poutine|chips\b|cream sauce|carbonara|alfredo|beef wellington|lasagne|lasagna/i;
 const SKIP_CATEGORIES = new Set(['Dessert', 'Breakfast', 'Starter', 'Goat']);
 const MAX_KCAL = 800;
+// This household likes mild food: leave out hot, curry-style and strongly flavored dishes.
+const BOLD = /\bchill?i(es|s)?\b|\bchiles?\b|jalape|habanero|scotch bonnet|cayenne|sriracha|gochujang|harissa|chipotle|sambal|hot sauce|hot pepper|pepper flakes|cajun|\bjerk\b|\bspicy\b|\bcurry\b|vindaloo|garam masala|wasabi|kimchi|fish sauce|\bmiso\b|\bolives\b|capers|\bfeta\b|goats? cheese|blue cheese|anchov/i;
 
 async function getJSON(url) {
   const r = await fetch(url);
@@ -57,6 +59,7 @@ function toDraft(m) {
 export function unhealthyReason(d) {
   if (SKIP_CATEGORIES.has(d.category)) return d.category.toLowerCase();
   if (UNHEALTHY.test(d.name)) return 'fried / rich dish';
+  if (BOLD.test(d.name + '\n' + d.ingredients.join('\n'))) return 'spicy or bold';
   if (d.kcal > MAX_KCAL) return `about ${d.kcal} kcal per serving`;
   const heavy = d.ingredients.filter(i => /double cream|heavy cream|lard|suet|shortening|deep fry|oil for frying/i.test(i));
   if (heavy.length) return 'cream or deep-frying';

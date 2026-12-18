@@ -1,4 +1,4 @@
-﻿import { db, requestPersistence } from './db.js';
+import { db, requestPersistence } from './db.js';
 import { estimateRecipe } from './nutrition.js';
 import { LIBRARY, LIBRARY_VERSION } from './library/index.js';
 import { importFromURL, parsePastedText, guessCuisine, testHelper } from './importer.js';
@@ -26,6 +26,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const n0 = n => Math.round(n || 0).toLocaleString();
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const fmtF = f => (f === 1 ? '1 portion' : `${f}× portion`);
+/** Recipes shown in lists. Retired ones are kept only so weeks already planned still work. */
+const active = () => state.recipes.filter(r => !r.retired);
 const typeLabel = r => (r.type === 'side' ? `${SIDE_KINDS[r.sideKind] || ''} side` : TYPES[r.type] || 'Whole meal');
 const tbspTxt = t => `${+t.toFixed(1)} tbsp`;
 
@@ -72,10 +74,25 @@ async function syncLibrary(force = false) {
   }
   await db.putMany('recipes', list);
   for (const r of list) { const i = state.recipes.findIndex(x => x.id === r.id); if (i >= 0) state.recipes[i] = r; else state.recipes.push(r); }
+  await retireOld();
   indexRecipes();
   await db.setKV('libraryVersion', LIBRARY_VERSION);
   await db.setKV('libraryRemoved', false);
   return list.length;
+}
+
+/** Built-in recipes dropped from the library: delete them, but hide (not delete) any that a saved week uses.
+    Recipes you edited or gave a thumbs up stay as they are. */
+async function retireOld() {
+  const ids = new Set(LIBRARY.map(r => r.id));
+  const old = state.recipes.filter(r => r.pack === 'starter' && !ids.has(r.id) && !r.userEdited && r.rating !== 1);
+  if (!old.length) return;
+  const used = new Set();
+  for (const p of await db.all('plans')) {
+    for (const d of [...(p.days || []), p.firstLunch]) if (d) [d.main, ...(d.sides || []), ...Object.values(d.dressings || {})].forEach(id => used.add(id));
+  }
+  for (const r of old) { if (used.has(r.id)) { r.retired = true; await db.put('recipes', r); } else await db.del('recipes', r.id); }
+  state.recipes = state.recipes.filter(r => !old.includes(r) || r.retired);
 }
 
 async function getPlan(ws) {
@@ -126,7 +143,7 @@ function pickRecipe(opts) {
       const q = $('#pk-q', root).value.toLowerCase(); const c = $('#pk-c', root).value; const hide = $('#pk-hide', root).checked;
       const score = r => (opts.freshKeys ? sharedWith(r, opts.freshKeys).length * 3 : 0) + (r.rating || 0) * 2 + liked(r).length
         - (opts.ideal && r.kcal ? Math.abs(r.kcal - opts.ideal) / 150 : 0);
-      const list = state.recipes
+      const list = active()
         .filter(opts.filter)
         .filter(r => (!c || r.cuisine === c || r.cuisine === 'Any') && (!hide || !disliked(r).length))
         .filter(r => !q || (r.name + ' ' + (r.tags || []).join(' ') + ' ' + r.ingredients.join(' ')).toLowerCase().includes(q))
@@ -290,7 +307,7 @@ async function onDayAction(e, plan, prev, main) {
           if (cur) delete days[i].dressings[cur.id];
           days[i].sides[idx] = id;
           const sd = state.byId[id];
-          if (sd.sideKind === 'salad') { const dflt = state.byId[sd.dressing]; const any = state.recipes.find(x => x.type === 'dressing'); const d = dflt || any; if (d) days[i].dressings[id] = d.id; }
+          if (sd.sideKind === 'salad') { const dflt = state.byId[sd.dressing]; const any = active().find(x => x.type === 'dressing'); const d = dflt || any; if (d) days[i].dressings[id] = d.id; }
           save({ ...plan, days });
         },
       });
@@ -317,10 +334,10 @@ async function onDayAction(e, plan, prev, main) {
 const RTYPES = { dinners: ['Dinners', r => isMainType(r)], sides: ['Sides', r => r.type === 'side'], dressings: ['Dressings', r => r.type === 'dressing'], all: ['All', () => true] };
 function viewRecipes(main) {
   const [, typeFilter] = RTYPES[state.rtype];
-  const pool = state.recipes.filter(typeFilter);
+  const pool = active().filter(typeFilter);
   const cs = cuisines().filter(c => pool.some(r => r.cuisine === c));
   main.innerHTML = `
-    <div class="page-head"><h1>Recipes <span class="muted small">${state.recipes.length}</span></h1>
+    <div class="page-head"><h1>Recipes <span class="muted small">${active().length}</span></h1>
       <div class="row gap-s"><a class="btn small" href="#browse">Browse online</a><a class="btn small" href="#import">Import</a><a class="btn primary small" href="#edit/new">+ Add</a></div></div>
     <div class="seg">${Object.entries(RTYPES).map(([k, [label]]) => `<button class="${state.rtype === k ? 'on' : ''}" data-rt="${k}">${label}</button>`).join('')}</div>
     <input id="rq" type="search" placeholder="Search name, ingredient or tag" value="${esc(state.q)}" autocomplete="off">
@@ -410,7 +427,7 @@ function viewEdit(main, id) {
   if (!r) { main.innerHTML = '<p>Recipe not found.</p>'; return; }
   const fromImport = isNew && !!state.draft;
   const type = r.type || 'meal';
-  const dressOpts = state.recipes.filter(x => x.type === 'dressing');
+  const dressOpts = active().filter(x => x.type === 'dressing');
   main.innerHTML = `
     <div class="page-head"><a class="link" href="${isNew ? '#recipes' : '#recipe/' + encodeURIComponent(id)}">‹ Cancel</a><h1>${isNew ? (fromImport ? 'Check imported recipe' : 'New recipe') : 'Edit recipe'}</h1></div>
     <form id="ef" class="form">
@@ -644,7 +661,7 @@ async function viewShop(main) {
 // ---------- Settings ----------
 function viewSettings(main) {
   const s = state.settings;
-  const starter = state.recipes.filter(r => r.pack === 'starter').length;
+  const starter = active().filter(r => r.pack === 'starter').length;
   main.innerHTML = `
     <h1>Settings</h1>
     <form id="sf" class="form card">
@@ -723,6 +740,7 @@ function viewSettings(main) {
       if (Array.isArray(data.plans)) await db.putMany('plans', data.plans);
       if (data.settings) { state.settings = { ...DEFAULT_SETTINGS, ...data.settings }; await saveSettings(); }
       state.recipes = await db.all('recipes'); state.plans = {}; indexRecipes();
+      if (!(await db.getKV('libraryRemoved', false))) await syncLibrary(true); // older backups bring back retired recipes
       toast('Backup imported'); viewSettings(main);
     } catch { toast("That file isn't a Meal Planner backup from this version"); }
   });

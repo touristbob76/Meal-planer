@@ -1,4 +1,4 @@
-﻿// Ingredient parsing + calorie/macro estimation.
+// Ingredient parsing + calorie/macro estimation.
 // Values are approximate, per 100 g, based on typical USDA FoodData Central figures.
 // cup = grams in one US cup, each = grams in one piece, can = grams in a typical can (drained where relevant).
 
@@ -9,7 +9,9 @@ export const FOODS = [
   // Meat & fish
   F('chicken-breast', ['chicken breast', 'chicken breasts', 'chicken tenders', 'chicken'], 'Meat & Fish', 120, 22.5, 0, 2.6, { each: 200, cup: 140 }),
   F('chicken-thigh', ['chicken thigh', 'chicken thighs'], 'Meat & Fish', 121, 19.7, 0, 4.1, { each: 110, cup: 140 }),
-  F('ground-turkey', ['ground turkey', 'turkey mince', 'lean ground turkey', 'ground chicken', 'turkey breast', 'turkey'], 'Meat & Fish', 150, 19, 0, 8, { cup: 225 }),
+  F('ground-turkey', ['ground turkey', 'turkey mince', 'lean ground turkey', 'ground chicken', 'turkey'], 'Meat & Fish', 150, 19, 0, 8, { cup: 225 }),
+  F('turkey-breast', ['turkey breast'], 'Meat & Fish', 114, 23.7, 0, 1.5, { cup: 140 }),
+  F('ham', ['ham'], 'Meat & Fish', 120, 18, 2, 4.5, { cup: 140, slice: 28 }),
   F('ground-beef', ['lean ground beef', 'ground beef', 'beef mince', 'minced beef'], 'Meat & Fish', 176, 20, 0, 10, { cup: 225 }),
   F('beef-steak', ['sirloin', 'flank steak', 'steak', 'beef strips', 'stew beef', 'beef chuck', 'beef'], 'Meat & Fish', 160, 22, 0, 7, { each: 225, cup: 150 }),
   F('pork-loin', ['pork tenderloin', 'pork loin', 'pork chop', 'pork chops', 'pork'], 'Meat & Fish', 143, 21, 0, 6, { each: 170 }),
@@ -51,9 +53,10 @@ export const FOODS = [
   F('quinoa', ['quinoa'], 'Pantry', 368, 14, 64, 6, { cup: 170 }, { cooked: 'quinoa-cooked' }),
   F('quinoa-cooked', ['cooked quinoa'], 'Pantry', 120, 4.4, 21, 1.9, { cup: 185 }),
   F('farro', ['farro', 'bulgur', 'barley', 'couscous'], 'Pantry', 350, 12, 72, 2, { cup: 170 }),
-  F('pasta', ['whole-wheat spaghetti', 'whole wheat spaghetti', 'whole-wheat pasta', 'whole wheat pasta', 'whole-wheat penne', 'spaghetti', 'penne', 'rotini', 'fusilli', 'linguine', 'orzo', 'rigatoni', 'farfalle', 'pasta', 'macaroni'], 'Pantry', 348, 14, 72, 2.5, { cup: 100 }, { cooked: 'pasta-cooked' }),
+  F('pasta', ['whole-wheat spaghetti', 'whole wheat spaghetti', 'whole-wheat pasta', 'whole wheat pasta', 'whole-wheat penne', 'spaghetti', 'penne', 'rotini', 'fusilli', 'linguine', 'orzo', 'lasagna noodles', 'ziti', 'rigatoni', 'farfalle', 'pasta', 'macaroni'], 'Pantry', 348, 14, 72, 2.5, { cup: 100 }, { cooked: 'pasta-cooked' }),
   F('pasta-cooked', ['cooked pasta'], 'Pantry', 149, 6, 30, 1.7, { cup: 140 }),
-  F('rice-noodles', ['rice noodles', 'soba noodles', 'udon', 'noodles', 'egg noodles'], 'Pantry', 360, 6, 80, 0.6, { cup: 90 }),
+  F('egg-noodles', ['egg noodles'], 'Pantry', 384, 14, 71, 4.4, { cup: 60 }),
+  F('rice-noodles', ['rice noodles', 'soba noodles', 'udon', 'noodles'], 'Pantry', 360, 6, 80, 0.6, { cup: 90 }),
   F('oats', ['rolled oats', 'oats'], 'Pantry', 379, 13, 68, 6.5, { cup: 81 }),
   F('flour', ['whole-wheat flour', 'whole wheat flour', 'all-purpose flour', 'flour'], 'Pantry', 364, 10, 76, 1, { cup: 125 }),
   F('breadcrumbs', ['panko', 'breadcrumbs', 'bread crumbs'], 'Pantry', 395, 13, 72, 5, { cup: 60 }),

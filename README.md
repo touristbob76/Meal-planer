@@ -13,8 +13,8 @@ A weekly healthy-dinner planner for Android (phone or tablet). It works offline 
   recipe, or answer "How was it?" on past days.
 - **Smarter shopping**: the generator prefers weeks that reuse fresh ingredients and use up whole packs
   (e.g. one pack of chicken thighs across two meals). The same protein appears at most twice a week. Strength: Settings → Shopping.
-- **Library**: 211 built-in recipes (104 dinners, 90 sides incl. 40 salads, 16 dressings). Browse more from TheMealDB
-  (healthy-ish filter, you choose what to add). Import from any link (with the fetch helper) or paste text.
+- **Library**: 193 mild, simple built-in recipes (106 dinners, 76 sides incl. 28 salads, 11 dressings), with no spicy heat and about 8 ingredients or fewer. Browse more from TheMealDB
+  (healthy-ish and mild filter, you choose what to add). Import from any link (with the fetch helper) or paste text.
 - **Backup**: Settings → Export/Import backup.
 
 ## Run it on your computer

@@ -4,5 +4,5 @@ import { MEALS_B } from './meals-b.js';
 import { SIDES } from './sides.js';
 import { DRESSINGS } from './dressings.js';
 
-export const LIBRARY_VERSION = 1;
+export const LIBRARY_VERSION = 2;
 export const LIBRARY = [...MEALS_A, ...MEALS_B, ...SIDES, ...DRESSINGS];
