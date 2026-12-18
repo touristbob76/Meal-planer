@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Meal Planner</title>
+  <meta name="theme-color" content="#2f6f4f">
+  <meta name="description" content="Weekly healthy meal planner with leftovers for lunch and calorie targets. Works offline.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <main id="main" class="main"><p class="muted center">Loading…</p></main>
+  <nav class="tabbar" aria-label="Sections">
+    <a href="#plan" data-tab="plan"><span class="ti">📅</span>Plan</a>
+    <a href="#recipes" data-tab="recipes"><span class="ti">📖</span>Recipes</a>
+    <a href="#shop" data-tab="shop"><span class="ti">🛒</span>Shopping</a>
+    <a href="#settings" data-tab="settings"><span class="ti">⚙️</span>Settings</a>
+  </nav>
+  <dialog id="modal"><div id="modal-body"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
